@@ -1,0 +1,16 @@
+name: Gemini Review Hold
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  hold:
+    name: Waiting for Gemini review (3 min)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hold for Gemini Code Assist
+        run: |
+          echo "Holding for 3 minutes to allow Gemini Code Assist to complete its review."
+          echo "Do not merge until this check passes and any Gemini comments are resolved."
+          sleep 180
